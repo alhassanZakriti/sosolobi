@@ -6,7 +6,7 @@ generator client {
 // Production: PostgreSQL (recommended for scalability and reliability)
 // To switch: Update DATABASE_URL in .env and run: pnpm prisma migrate dev
 datasource db {
-  provider = "sqlite" // Change to "postgresql" for production
+  provider = "postgresql" // Using PostgreSQL for production
   url      = env("DATABASE_URL")
 }
 
