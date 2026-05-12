@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Header } from '@/components/header'
@@ -14,7 +13,6 @@ import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react'
 
 export default function CartPage() {
   const router = useRouter()
-  const { data: session } = useSession()
   const { items, updateQuantity, removeItem, getTotalPrice } = useCartStore()
   const [mounted, setMounted] = useState(false)
 
@@ -27,11 +25,7 @@ export default function CartPage() {
   }
 
   const handleCheckout = () => {
-    if (!session) {
-      router.push('/auth/login?redirect=/checkout')
-    } else {
-      router.push('/checkout')
-    }
+    router.push('/checkout')
   }
 
   if (items.length === 0) {

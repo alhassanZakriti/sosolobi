@@ -47,7 +47,7 @@ export default function OrdersManagementPage() {
 
   useEffect(() => {
     if (status === 'unauthenticated') {
-      router.push('/auth/login')
+      router.push('/login')
     } else if (status === 'authenticated') {
       if (session?.user.role !== 'MANAGER') {
         router.push('/')
