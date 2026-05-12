@@ -10,8 +10,9 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { LoadingSpinner } from '@/components/ui/loading'
 import { formatPrice } from '@/lib/utils'
+import { useUploadThing } from '@/lib/uploadthing'
 import toast from 'react-hot-toast'
-import { Plus, Edit, Trash2, Power, PowerOff } from 'lucide-react'
+import { Plus, Edit, Trash2, Power, PowerOff, Upload, X } from 'lucide-react'
 
 interface MenuItem {
   id: string
@@ -30,6 +31,8 @@ export default function MenuManagementPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [showModal, setShowModal] = useState(false)
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null)
+  const [uploadingImage, setUploadingImage] = useState(false)
+  const [imagePreview, setImagePreview] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -37,6 +40,21 @@ export default function MenuManagementPage() {
     category: 'mains',
     imageUrl: '',
     isAvailable: true,
+  })
+
+  const { startUpload } = useUploadThing('menuItemImage', {
+    onClientUploadComplete: (res) => {
+      if (res && res[0]) {
+        setFormData({ ...formData, imageUrl: res[0].url })
+        setImagePreview(res[0].url)
+        toast.success('Image uploaded!')
+      }
+      setUploadingImage(false)
+    },
+    onUploadError: (error: Error) => {
+      toast.error(`Upload failed: ${error.message}`)
+      setUploadingImage(false)
+    },
   })
 
   useEffect(() => {
@@ -63,8 +81,39 @@ export default function MenuManagementPage() {
     }
   }
 
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    // Validate file type
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select an image file')
+      return
+    }
+
+    // Validate file size (max 4MB)
+    if (file.size > 4 * 1024 * 1024) {
+      toast.error('Image size must be less than 4MB')
+      return
+    }
+
+    setUploadingImage(true)
+    await startUpload([file])
+  }
+
+  const clearImage = () => {
+    setFormData({ ...formData, imageUrl: '' })
+    setImagePreview(null)
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    // Validate that an image has been uploaded
+    if (!formData.imageUrl) {
+      toast.error('Please upload an image')
+      return
+    }
 
     try {
       const url = editingItem ? `/api/admin/menu/${editingItem.id}` : '/api/admin/menu'
@@ -81,6 +130,7 @@ export default function MenuManagementPage() {
       toast.success(editingItem ? 'Item updated!' : 'Item created!')
       setShowModal(false)
       setEditingItem(null)
+      setImagePreview(null)
       setFormData({
         name: '',
         description: '',
@@ -105,6 +155,7 @@ export default function MenuManagementPage() {
       imageUrl: item.imageUrl,
       isAvailable: item.isAvailable,
     })
+    setImagePreview(item.imageUrl)
     setShowModal(true)
   }
 
@@ -173,6 +224,7 @@ export default function MenuManagementPage() {
                   imageUrl: '',
                   isAvailable: true,
                 })
+                setImagePreview(null)
                 setShowModal(true)
               }}
               className="flex items-center space-x-2"
@@ -302,14 +354,63 @@ export default function MenuManagementPage() {
                   </select>
                 </div>
               </div>
-              <Input
-                label="Image URL *"
-                type="url"
-                value={formData.imageUrl}
-                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                required
-                placeholder="https://example.com/image.jpg"
-              />
+              
+              {/* Image Upload Section */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Menu Item Image *
+                </label>
+                
+                {imagePreview ? (
+                  <div className="relative w-full h-48 border-2 border-dashed border-gray-300 rounded-lg overflow-hidden">
+                    <Image
+                      src={imagePreview}
+                      alt="Preview"
+                      fill
+                      className="object-cover"
+                    />
+                    <button
+                      type="button"
+                      onClick={clearImage}
+                      className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <div className="w-full">
+                    <label
+                      htmlFor="image-upload"
+                      className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-primary transition-colors ${
+                        uploadingImage ? 'opacity-50 cursor-not-allowed' : ''
+                      }`}
+                    >
+                      {uploadingImage ? (
+                        <LoadingSpinner size="md" />
+                      ) : (
+                        <>
+                          <Upload className="w-10 h-10 text-gray-400 mb-2" />
+                          <p className="text-sm text-gray-600 mb-1">
+                            Click to upload or drag and drop
+                          </p>
+                          <p className="text-xs text-gray-500">
+                            PNG, JPG, GIF up to 4MB
+                          </p>
+                        </>
+                      )}
+                    </label>
+                    <input
+                      id="image-upload"
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileUpload}
+                      disabled={uploadingImage}
+                      className="hidden"
+                    />
+                  </div>
+                )}
+              </div>
+
               <div className="flex items-center space-x-2">
                 <input
                   type="checkbox"
@@ -334,6 +435,7 @@ export default function MenuManagementPage() {
                   onClick={() => {
                     setShowModal(false)
                     setEditingItem(null)
+                    setImagePreview(null)
                   }}
                   className="flex-1"
                 >
