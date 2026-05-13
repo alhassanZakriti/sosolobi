@@ -30,17 +30,19 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
         <main className="flex-1 flex items-center justify-center py-20">
-          <div className="text-center">
-            <ShoppingBag className="w-24 h-24 mx-auto text-gray-300 mb-6" />
-            <h2 className="text-3xl font-cairo font-bold mb-4">Your cart is empty</h2>
-            <p className="text-gray-600 mb-8">
-              Add some delicious items from our menu!
+          <div className="text-center animate-fade-in">
+            <div className="w-32 h-32 mx-auto mb-6 bg-gray-100 rounded-full flex items-center justify-center">
+              <ShoppingBag className="w-16 h-16 text-gray-300" />
+            </div>
+            <h2 className="text-4xl font-cairo font-bold mb-4 text-dark">Votre panier est vide</h2>
+            <p className="text-gray-600 text-lg mb-8">
+              Ajoutez des plats délicieux depuis notre menu!
             </p>
             <Link href="/menu">
-              <Button size="lg">Browse Menu</Button>
+              <Button size="lg" className="animate-bounce-once">Voir le Menu</Button>
             </Link>
           </div>
         </main>
@@ -50,52 +52,59 @@ export default function CartPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
 
       <main className="flex-1 py-12">
         <div className="container-custom">
-          <h1 className="text-4xl font-cairo font-bold mb-8">Your Cart</h1>
+          <div className="mb-12 animate-fade-in">
+            <h1 className="text-5xl font-cairo font-bold mb-2 text-dark">Votre Panier</h1>
+            <p className="text-gray-600 text-lg">{items.length} article{items.length > 1 ? 's' : ''}</p>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Cart Items */}
             <div className="lg:col-span-2 space-y-4">
-              {items.map((item) => (
-                <div key={item.id} className="card p-6">
-                  <div className="flex gap-4">
-                    <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
+              {items.map((item, index) => (
+                <div 
+                  key={item.id} 
+                  className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 animate-slide-up"
+                  style={{animationDelay: `${index * 0.1}s`}}
+                >
+                  <div className="flex gap-6">
+                    <div className="relative w-28 h-28 flex-shrink-0 rounded-xl overflow-hidden group">
                       <Image
                         src={item.imageUrl}
                         alt={item.name}
                         fill
-                        className="object-cover"
+                        className="object-cover group-hover:scale-110 transition-transform duration-300"
                       />
                     </div>
 
                     <div className="flex-1">
-                      <h3 className="text-lg font-cairo font-bold mb-2">
+                      <h3 className="text-xl font-cairo font-bold mb-2 text-dark">
                         {item.name}
                       </h3>
-                      <p className="text-primary font-bold">
-                        {formatPrice(item.price)}
+                      <p className="text-primary font-bold text-lg">
+                        {item.price} MAD
                       </p>
                     </div>
 
                     <div className="flex flex-col items-end justify-between">
                       {/* Quantity Controls */}
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-3">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                          className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+                          className="w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-md"
                         >
                           <Minus className="w-4 h-4" />
                         </button>
-                        <span className="w-8 text-center font-semibold">
+                        <span className="w-12 text-center font-bold text-lg">
                           {item.quantity}
                         </span>
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                          className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+                          className="w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:shadow-md"
                         >
                           <Plus className="w-4 h-4" />
                         </button>
@@ -104,7 +113,8 @@ export default function CartPage() {
                       {/* Remove Button */}
                       <button
                         onClick={() => removeItem(item.id)}
-                        className="text-red-500 hover:text-red-700 transition-colors"
+                        className="text-red-500 hover:text-red-700 hover:scale-110 transition-all duration-200"
+                        title="Supprimer"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>
@@ -116,42 +126,42 @@ export default function CartPage() {
 
             {/* Order Summary */}
             <div className="lg:col-span-1">
-              <div className="card p-6 sticky top-24">
-                <h2 className="text-2xl font-cairo font-bold mb-6">
-                  Order Summary
+              <div className="bg-white rounded-2xl p-8 sticky top-24 shadow-md border border-gray-200 animate-fade-in">
+                <h2 className="text-3xl font-cairo font-bold mb-8 text-dark">
+                  Résumé
                 </h2>
 
-                <div className="space-y-3 mb-6">
-                  <div className="flex justify-between text-gray-600">
-                    <span>Subtotal</span>
-                    <span>{formatPrice(getTotalPrice())}</span>
+                <div className="space-y-4 mb-8">
+                  <div className="flex justify-between text-gray-600 text-lg">
+                    <span>Sous-total</span>
+                    <span className="font-semibold">{getTotalPrice()} MAD</span>
                   </div>
-                  <div className="flex justify-between text-gray-600">
-                    <span>Delivery Fee</span>
-                    <span>{formatPrice(5)}</span>
+                  <div className="flex justify-between text-gray-600 text-lg">
+                    <span>Frais de livraison</span>
+                    <span className="font-semibold">10 MAD</span>
                   </div>
-                  <div className="border-t pt-3 flex justify-between text-xl font-bold">
-                    <span>Total</span>
+                  <div className="border-t-2 border-gray-200 pt-4 flex justify-between text-2xl font-bold">
+                    <span className="text-dark">Total</span>
                     <span className="text-primary">
-                      {formatPrice(getTotalPrice() + 5)}
+                      {getTotalPrice() + 10} MAD
                     </span>
                   </div>
                 </div>
 
                 <Button
                   onClick={handleCheckout}
-                  className="w-full"
+                  className="w-full mb-3 text-lg py-6 shadow-lg hover:shadow-xl transition-all"
                   size="lg"
                 >
-                  Proceed to Checkout
+                  Commander
                 </Button>
 
                 <Link href="/menu">
                   <Button
                     variant="outline"
-                    className="w-full mt-3"
+                    className="w-full border-2 hover:bg-gray-50 text-lg py-6"
                   >
-                    Continue Shopping
+                    Continuer les achats
                   </Button>
                 </Link>
               </div>

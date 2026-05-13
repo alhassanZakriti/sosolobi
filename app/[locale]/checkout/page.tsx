@@ -112,43 +112,48 @@ export default function CheckoutPage() {
     }
   }
 
-  const deliveryFee = 5
+  const deliveryFee = 10
   const subtotal = getTotalPrice()
   const total = subtotal + deliveryFee
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
 
       <main className="flex-1 py-12">
-        <div className="container-custom max-w-4xl">
-          <h1 className="text-4xl font-cairo font-bold mb-8">Checkout</h1>
+        <div className="container-custom max-w-5xl">
+          <div className="mb-12 animate-fade-in">
+            <h1 className="text-5xl font-cairo font-bold mb-2 text-dark">Finaliser la commande</h1>
+            <p className="text-gray-600 text-lg">Compléter vos informations de livraison</p>
+          </div>
 
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Delivery Information */}
               <div className="lg:col-span-2 space-y-6">
                 {/* Customer Name */}
-                <div className="card p-6">
-                  <div className="flex items-center space-x-2 mb-6">
-                    <User className="w-6 h-6 text-primary" />
-                    <h2 className="text-2xl font-cairo font-bold">
-                      Customer Information
+                <div className="bg-white rounded-2xl p-8 shadow-md border border-gray-200 animate-slide-up">
+                  <div className="flex items-center space-x-3 mb-6">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                      <User className="w-6 h-6 text-primary" />
+                    </div>
+                    <h2 className="text-2xl font-cairo font-bold text-dark">
+                      Informations Client
                     </h2>
                   </div>
 
                   <div className="space-y-4">
                     <Input
-                      label="Your Name *"
-                      placeholder="John Doe"
+                      label="Votre Nom *"
+                      placeholder="Jean Dupont"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       required
                     />
                     
                     <Input
-                      label="Phone Number (Optional)"
-                      placeholder="+31 6 12345678"
+                      label="Numéro de Téléphone (Optionnel)"
+                      placeholder="+212 6 12 34 56 78"
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
                       type="tel"
@@ -157,18 +162,20 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Delivery Address */}
-                <div className="card p-6">
-                  <div className="flex items-center space-x-2 mb-6">
-                    <MapPin className="w-6 h-6 text-primary" />
-                    <h2 className="text-2xl font-cairo font-bold">
-                      Delivery Address
+                <div className="bg-white rounded-2xl p-8 shadow-md border border-gray-200 animate-slide-up" style={{animationDelay: '0.1s'}}>
+                  <div className="flex items-center space-x-3 mb-6">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                      <MapPin className="w-6 h-6 text-primary" />
+                    </div>
+                    <h2 className="text-2xl font-cairo font-bold text-dark">
+                      Adresse de Livraison
                     </h2>
                   </div>
 
                   <div className="space-y-4">
                     <Input
-                      label="Street Address *"
-                      placeholder="123 Main Street"
+                      label="Adresse *"
+                      placeholder="123 Rue Principale"
                       value={deliveryAddress.street}
                       onChange={(e) =>
                         setDeliveryAddress({ ...deliveryAddress, street: e.target.value })
@@ -178,8 +185,8 @@ export default function CheckoutPage() {
 
                     <div className="grid grid-cols-2 gap-4">
                       <Input
-                        label="City *"
-                        placeholder="Amsterdam"
+                        label="Ville *"
+                        placeholder="Tanger"
                         value={deliveryAddress.city}
                         onChange={(e) =>
                           setDeliveryAddress({ ...deliveryAddress, city: e.target.value })
@@ -187,8 +194,8 @@ export default function CheckoutPage() {
                         required
                       />
                       <Input
-                        label="Zip Code *"
-                        placeholder="1234 AB"
+                        label="Code Postal *"
+                        placeholder="90000"
                         value={deliveryAddress.zipCode}
                         onChange={(e) =>
                           setDeliveryAddress({ ...deliveryAddress, zipCode: e.target.value })
@@ -198,35 +205,35 @@ export default function CheckoutPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
-                        Delivery Notes (Optional)
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                        Notes de Livraison (Optionnel)
                       </label>
                       <textarea
-                        placeholder="Ring the doorbell, apartment number, etc."
+                        placeholder="Sonnez à la porte, numéro d'appartement, etc."
                         value={deliveryAddress.notes}
                         onChange={(e) =>
                           setDeliveryAddress({ ...deliveryAddress, notes: e.target.value })
                         }
                         rows={3}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Order Items */}
-                <div className="card p-6">
-                  <h2 className="text-2xl font-cairo font-bold mb-4">
-                    Order Items
+                <div className="bg-white rounded-2xl p-8 shadow-md border border-gray-200 animate-slide-up" style={{animationDelay: '0.2s'}}>
+                  <h2 className="text-2xl font-cairo font-bold mb-6 text-dark">
+                    Articles Commandés
                   </h2>
                   <div className="space-y-3">
                     {items.map((item) => (
-                      <div key={item.id} className="flex justify-between text-sm">
-                        <span className="text-gray-600">
+                      <div key={item.id} className="flex justify-between py-2 border-b border-gray-100 last:border-0">
+                        <span className="text-gray-700 font-medium">
                           {item.quantity}x {item.name}
                         </span>
-                        <span className="font-semibold">
-                          {formatPrice(item.price * item.quantity)}
+                        <span className="font-bold text-dark">
+                          {item.price * item.quantity} MAD
                         </span>
                       </div>
                     ))}
@@ -236,38 +243,38 @@ export default function CheckoutPage() {
 
               {/* Order Summary */}
               <div className="lg:col-span-1">
-                <div className="card p-6 sticky top-24">
-                  <h2 className="text-2xl font-cairo font-bold mb-6">
-                    Order Total
+                <div className="bg-white rounded-2xl p-8 sticky top-24 shadow-lg border border-gray-200 animate-fade-in">
+                  <h2 className="text-3xl font-cairo font-bold mb-8 text-dark">
+                    Total
                   </h2>
 
-                  <div className="space-y-3 mb-6">
-                    <div className="flex justify-between text-gray-600">
-                      <span>Subtotal</span>
-                      <span>{formatPrice(subtotal)}</span>
+                  <div className="space-y-4 mb-8">
+                    <div className="flex justify-between text-gray-600 text-lg">
+                      <span>Sous-total</span>
+                      <span className="font-semibold">{subtotal} MAD</span>
                     </div>
-                    <div className="flex justify-between text-gray-600">
-                      <span>Delivery Fee</span>
-                      <span>{formatPrice(deliveryFee)}</span>
+                    <div className="flex justify-between text-gray-600 text-lg">
+                      <span>Frais de livraison</span>
+                      <span className="font-semibold">{deliveryFee} MAD</span>
                     </div>
-                    <div className="border-t pt-3 flex justify-between text-xl font-bold">
-                      <span>Total</span>
-                      <span className="text-primary">{formatPrice(total)}</span>
+                    <div className="border-t-2 border-gray-200 pt-4 flex justify-between text-2xl font-bold">
+                      <span className="text-dark">Total</span>
+                      <span className="text-primary">{total} MAD</span>
                     </div>
                   </div>
 
                   <Button
                     type="submit"
-                    className="w-full"
+                    className="w-full text-lg py-6 shadow-lg hover:shadow-xl transition-all"
                     size="lg"
                     disabled={isLoading}
                   >
                     <MessageCircle className="w-5 h-5 mr-2" />
-                    {isLoading ? 'Sending...' : 'Confirm & Send via WhatsApp'}
+                    {isLoading ? 'Envoi...' : 'Confirmer via WhatsApp'}
                   </Button>
 
-                  <p className="text-xs text-gray-500 mt-4 text-center">
-                    Your order will be sent via WhatsApp to our restaurant manager
+                  <p className="text-xs text-gray-500 mt-4 text-center leading-relaxed">
+                    Votre commande sera envoyée via WhatsApp à notre restaurant
                   </p>
                 </div>
               </div>

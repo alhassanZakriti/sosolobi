@@ -25,9 +25,14 @@ export default async function LocaleLayout({
   // Get messages for this locale
   const messages = await getMessages({ locale })
 
+  // Determine text direction based on locale
+  const direction = locale === 'ar' ? 'rtl' : 'ltr'
+
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      <Providers>{children}</Providers>
-    </NextIntlClientProvider>
+    <div dir={direction}>
+      <NextIntlClientProvider messages={messages} locale={locale}>
+        <Providers>{children}</Providers>
+      </NextIntlClientProvider>
+    </div>
   )
 }

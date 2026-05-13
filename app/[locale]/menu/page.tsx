@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { MenuItemCard } from '@/components/menu-item-card'
@@ -18,19 +19,23 @@ interface MenuItem {
   category: string
   imageUrl: string
   isAvailable: boolean
+  badge?: string | null
 }
 
-const categories = [
-  { label: 'All', value: '' },
-  { label: 'Starters', value: 'starters' },
-  { label: 'Mains', value: 'mains' },
-  { label: 'Drinks', value: 'drinks' },
-  { label: 'Desserts', value: 'desserts' },
-]
-
 function MenuContent() {
+  const t = useTranslations('menu')
   const searchParams = useSearchParams()
   const addItem = useCartStore((state) => state.addItem)
+  
+  const categories = [
+    { label: t('all'), value: '', emoji: '🍽️' },
+    { label: t('soupes'), value: 'soupes', emoji: '🥣' },
+    { label: t('sandwichs'), value: 'sandwichs', emoji: '🥪' },
+    { label: t('nasi'), value: 'nasi', emoji: '🍚' },
+    { label: t('bami'), value: 'bami', emoji: '🍜' },
+    { label: t('extras'), value: 'extras', emoji: '➕' },
+    { label: t('boissons'), value: 'boissons', emoji: '🥤' },
+  ]
   
   const [menuItems, setMenuItems] = useState<MenuItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -72,52 +77,56 @@ function MenuContent() {
       price: item.price,
       imageUrl: item.imageUrl,
     })
-    toast.success(`${item.name} added to cart!`)
+    toast.success(t('add_to_cart'))
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
 
-      <main className="flex-1 py-12">
+      <main className="flex-1 pt-8 pb-20">
         <div className="container-custom">
           {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-cairo font-bold mb-4">Our Menu</h1>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              Explore our delicious selection of authentic Surinamese dishes
+          <div className="text-center mb-12 animate-fade-in">
+            <h1 className="text-5xl md:text-6xl font-cairo font-bold mb-4 text-dark">{t('title')}</h1>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              {t('subtitle')}
             </p>
           </div>
 
           {/* Search Bar */}
-          <div className="max-w-md mx-auto mb-8">
+          <div className="max-w-2xl mx-auto mb-8 animate-slide-up">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
                 type="text"
-                placeholder="Search for dishes..."
+                placeholder={t('search')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all shadow-sm hover:shadow-md text-lg"
               />
             </div>
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((category) => (
-              <button
-                key={category.value}
-                onClick={() => setSelectedCategory(category.value)}
-                className={`px-6 py-2 rounded-full font-semibold transition-all duration-200 ${
-                  selectedCategory === category.value
-                    ? 'bg-primary text-light shadow-lg'
-                    : 'bg-gray-100 text-dark hover:bg-gray-200'
-                }`}
-              >
-                {category.label}
-              </button>
-            ))}
+          {/* Sticky Category Tabs */}
+          <div className="sticky top-20 z-40 bg-gray-50/95 backdrop-blur-md py-4 -mx-4 px-4 mb-12 border-b border-gray-200">
+            <div className="flex flex-wrap justify-center gap-3 animate-slide-up">
+              {categories.map((category, index) => (
+                <button
+                  key={category.value}
+                  onClick={() => setSelectedCategory(category.value)}
+                  className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow-md animate-fade-in ${
+                    selectedCategory === category.value
+                      ? 'bg-primary text-light scale-110 shadow-lg'
+                      : 'bg-white text-dark hover:bg-gray-100 hover:scale-105'
+                  }`}
+                  style={{animationDelay: `${index * 0.05}s`}}
+                >
+                  <span className="text-xl">{category.emoji}</span>
+                  <span>{category.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Menu Items Grid */}
@@ -129,18 +138,27 @@ function MenuContent() {
             </div>
           ) : filteredItems.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredItems.map((item) => (
-                <MenuItemCard
+              {filteredItems.map((item, index) => (
+                <div 
                   key={item.id}
-                  {...item}
-                  onAddToCart={() => handleAddToCart(item)}
-                />
+                  className="animate-fade-in"
+                  style={{animationDelay: `${index * 0.1}s`}}
+                >
+                  <MenuItemCard
+                    {...item}
+                    onAddToCart={() => handleAddToCart(item)}
+                  />
+                </div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-20">
-              <p className="text-gray-500 text-lg">
-                No items found. Try a different search or category.
+            <div className="text-center py-20 animate-fade-in">
+              <div className="text-8xl mb-4">🔍</div>
+              <p className="text-gray-500 text-xl font-semibold mb-2">
+                {t('no_items')}
+              </p>
+              <p className="text-gray-400">
+                {t('try_another')}
               </p>
             </div>
           )}

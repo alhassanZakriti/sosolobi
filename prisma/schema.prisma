@@ -29,6 +29,7 @@ model MenuItem {
   price       Float
   category    String
   imageUrl    String
+  badge       String?     // Optional badge: "100+ commandés" or "Végétarien"
   isAvailable Boolean     @default(true)
   orderItems  OrderItem[]
   createdAt   DateTime    @default(now())

@@ -7,6 +7,7 @@ const languages = [
   { code: 'en', label: 'EN', flag: '🇬🇧' },
   { code: 'fr', label: 'FR', flag: '🇫🇷' },
   { code: 'nl', label: 'NL', flag: '🇳🇱' },
+  { code: 'ar', label: 'AR', flag: '🇲🇦' },
 ]
 
 export function LanguageSwitcher() {

@@ -42,27 +42,28 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <div className="flex justify-center mb-6">
-            <div className="bg-primary w-16 h-16 rounded-full flex items-center justify-center">
-              <Lock className="w-8 h-8 text-light" />
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full">
+        <div className="bg-white rounded-3xl shadow-2xl p-10 animate-scale-in">
+          <div className="text-center">
+            <div className="flex justify-center mb-6">
+              <div className="bg-gradient-to-br from-primary to-primary-hover w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform duration-300">
+                <Lock className="w-10 h-10 text-light" />
+              </div>
             </div>
+            <h2 className="text-4xl font-cairo font-bold text-dark mb-3">
+              Connexion Manager
+            </h2>
+            <p className="text-gray-600 text-lg">
+              Accédez au tableau de bord
+            </p>
           </div>
-          <h2 className="text-4xl font-cairo font-bold text-dark mb-2">
-            Manager Login
-          </h2>
-          <p className="text-gray-600">
-            Sign in to access the dashboard
-          </p>
-        </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4">
+        <form className="mt-10 space-y-6" onSubmit={handleSubmit}>
+          <div className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                Email Address
+              <label htmlFor="email" className="block text-sm font-bold text-gray-700 mb-2">
+                Adresse Email
               </label>
               <Input
                 id="email"
@@ -71,12 +72,12 @@ export default function LoginPage() {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="manager@sosolobi.com"
+                placeholder="manager@sosol-obi.ma"
               />
             </div>
             <div>
-              <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
-                Password
+              <label htmlFor="password" className="block text-sm font-bold text-gray-700 mb-2">
+                Mot de Passe
               </label>
               <Input
                 id="password"
@@ -92,18 +93,21 @@ export default function LoginPage() {
 
           <Button
             type="submit"
-            className="w-full"
+            className="w-full text-lg py-6 shadow-lg hover:shadow-xl transition-all"
             disabled={loading}
           >
-            {loading ? 'Signing in...' : 'Sign In'}
+            {loading ? 'Connexion...' : 'Se Connecter'}
           </Button>
 
-          <div className="text-center mt-6">
-            <p className="text-sm text-gray-500">
-              Default credentials: <span className="font-semibold">manager@sosolobi.com</span> / <span className="font-semibold">manager123</span>
+          <div className="text-center mt-6 p-4 bg-gray-50 rounded-xl">
+            <p className="text-sm text-gray-600 mb-1">Identifiants par défaut:</p>
+            <p className="text-sm font-mono">
+              <span className="font-bold text-dark">manager@sosol-obi.ma</span> / 
+              <span className="font-bold text-dark"> manager123</span>
             </p>
           </div>
         </form>
+        </div>
       </div>
     </div>
   )
