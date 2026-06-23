@@ -39,7 +39,7 @@ export default function MenuManagementPage() {
     name: '',
     description: '',
     price: '',
-    category: 'mains',
+    category: 'sandwichs',
     imageUrl: '',
     isAvailable: true,
   })
@@ -222,7 +222,7 @@ export default function MenuManagementPage() {
                   name: '',
                   description: '',
                   price: '',
-                  category: 'mains',
+                  category: 'sandwichs',
                   imageUrl: '',
                   isAvailable: true,
                 })
@@ -349,10 +349,14 @@ export default function MenuManagementPage() {
                     className="input-field"
                     required
                   >
-                    <option value="starters">Starters</option>
-                    <option value="mains">Mains</option>
-                    <option value="drinks">Drinks</option>
-                    <option value="desserts">Desserts</option>
+                    <option value="soupes">Soupes (Soups)</option>
+                    <option value="sandwichs">Sandwichs (Sandwiches)</option>
+                    <option value="plats-riz">Plats de Riz Blanc (White Rice Plates)</option>
+                    <option value="nasi">Nasi (Rice)</option>
+                    <option value="bami">Bami (Noodles)</option>
+                    <option value="mix">Mix Plates</option>
+                    <option value="extras">Extras</option>
+                    <option value="boissons">Boissons (Drinks)</option>
                   </select>
                 </div>
               </div>

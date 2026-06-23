@@ -31,8 +31,10 @@ function MenuContent() {
     { label: t('all'), value: '', emoji: '🍽️' },
     { label: t('soupes'), value: 'soupes', emoji: '🥣' },
     { label: t('sandwichs'), value: 'sandwichs', emoji: '🥪' },
-    { label: t('nasi'), value: 'nasi', emoji: '🍚' },
+    { label: t('plats-riz'), value: 'plats-riz', emoji: '🍚' },
+    { label: t('nasi'), value: 'nasi', emoji: '🍛' },
     { label: t('bami'), value: 'bami', emoji: '🍜' },
+    { label: t('mix'), value: 'mix', emoji: '🔀' },
     { label: t('extras'), value: 'extras', emoji: '➕' },
     { label: t('boissons'), value: 'boissons', emoji: '🥤' },
   ]

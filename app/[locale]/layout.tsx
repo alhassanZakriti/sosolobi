@@ -3,6 +3,7 @@ import { getMessages } from 'next-intl/server'
 import { Providers } from '@/components/providers'
 import { notFound } from 'next/navigation'
 import { locales } from '@/i18n'
+import Chatbot from '@/components/chatbot'
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -31,7 +32,10 @@ export default async function LocaleLayout({
   return (
     <div dir={direction}>
       <NextIntlClientProvider messages={messages} locale={locale}>
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <Chatbot />
+        </Providers>
       </NextIntlClientProvider>
     </div>
   )

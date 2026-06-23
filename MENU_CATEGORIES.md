@@ -7,10 +7,12 @@ When adding menu items through the dashboard, use these category values:
 ### Available Categories:
 1. **soupes** - Soups / Soupes / الشوربة
 2. **sandwichs** - Sandwiches / Sandwichs / السندويشات
-3. **nasi** - Nasi (Rice) / Nasi (Riz) / ناسي (الأرز)
-4. **bami** - Bami (Noodles) / Bami (Nouilles) / بامي (النودلز)
-5. **extras** - Extras / Extras / إضافات
-6. **boissons** - Drinks / Boissons / المشروبات
+3. **plats-riz** - White Rice Plates / Plats de Riz Blanc / أطباق الأرز الأبيض
+4. **nasi** - Nasi (Rice) / Nasi (Riz) / ناسي (الأرز)
+5. **bami** - Bami (Noodles) / Bami (Nouilles) / بامي (النودلز)
+6. **mix** - Mix Plates / Plats Mixtes / الأطباق المختلطة
+7. **extras** - Extras / Extras / إضافات
+8. **boissons** - Drinks / Boissons / المشروبات
 
 ## How to Add Menu Items
 
@@ -31,12 +33,14 @@ When adding menu items through the dashboard, use these category values:
 4. Click "Save" to add the item
 
 ## Example Categories:
-- **Soups**: Tomato soup, Peanut soup, Chicken soup
-- **Sandwiches**: Club sandwich, Chicken sandwich, Veggie sandwich  
-- **Nasi**: Nasi goreng, Nasi special, Nasi with chicken
-- **Bami**: Bami goreng, Bami special, Bami with beef
-- **Extras**: French fries, Salad, Plantain
-- **Drinks**: Coca-Cola, Sprite, Juice, Water
+- **Soups**: Saoto, Saoto with rice
+- **Sandwiches**: Chicken curry sandwich, Chicken ketjap sandwich, Menu sandwiches (with fries + drink)
+- **White Rice Plates**: White rice vegetarian, White rice with curry chicken fillet
+- **Nasi**: Nasi vegetarian, Nasi chicken pieces, Nasi chicken fillet
+- **Bami**: Bami vegetarian, Bami chicken pieces, Bami beef
+- **Mix**: Bami + Nasi chicken, Nasi mix (chicken & beef)
+- **Extras**: NASI portion, BAMI portion, Boiled egg, Cucumber, Sauces
+- **Drinks**: Coca-Cola, Sidi Ali, Tropical, Poms
 
 ## Important Notes:
 - The database is currently empty (all previous items were deleted)

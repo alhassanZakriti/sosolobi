@@ -8,7 +8,7 @@ import { useCartStore } from '@/store/cart'
 import { useState, useEffect } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { LanguageSwitcher } from './language-switcher'
-import logo from "@/public/logo-mixed.png"
+import logo from "@/public/logo-nobg.png"
 
 export function Header() {
   const { data: session } = useSession()
@@ -30,7 +30,7 @@ export function Header() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 bg-dark/95 backdrop-blur-md text-light shadow-lg border-b border-light/10 transition-all duration-300">
+    <header className="sticky top-0 z-50 bg-white backdrop-blur-md text-black shadow-lg border-b border-light/10 transition-all duration-300">
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -45,19 +45,23 @@ export function Header() {
             />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation - Client Spec: Home | Our Story | Menu | Contact & Location */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link href={`/${locale}/menu`} className="hover:text-primary transition-all duration-200 relative group">
+            <Link href={`/${locale}`} className="transition-all duration-200 relative group font-bold" style={{color: '#1A1A1A'}}>
+              {t('home')}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-200 group-hover:w-full" style={{backgroundColor: '#E50914'}}></span>
+            </Link>
+            <Link href={`/${locale}/about`} className="transition-all duration-200 relative group font-bold" style={{color: '#1A1A1A'}}>
+              {t('our_story')}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-200 group-hover:w-full" style={{backgroundColor: '#E50914'}}></span>
+            </Link>
+            <Link href={`/${locale}/menu`} className="transition-all duration-200 relative group font-bold" style={{color: '#E50914'}}>
               {t('menu')}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-200 group-hover:w-full" style={{backgroundColor: '#E50914'}}></span>
             </Link>
-            <Link href={`/${locale}/about`} className="hover:text-primary transition-all duration-200 relative group">
-              {t('about')}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
-            </Link>
-            <Link href={`/${locale}/contact`} className="hover:text-primary transition-all duration-200 relative group">
-              {t('contact')}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-200 group-hover:w-full"></span>
+            <Link href={`/${locale}/contact`} className="transition-all duration-200 relative group font-bold" style={{color: '#1A1A1A'}}>
+              {t('contact_location')}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-200 group-hover:w-full" style={{backgroundColor: '#E50914'}}></span>
             </Link>
             {session?.user.role === 'MANAGER' && (
               <Link
