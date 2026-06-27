@@ -28,7 +28,7 @@ model MenuItem {
   description String
   price       Float
   category    String
-  imageUrl    String
+  imageUrl    String? @db.Text   // ← @db.Text is important for base64
   badge       String?     // Optional badge: "100+ commandés" or "Végétarien"
   isAvailable Boolean     @default(true)
   orderItems  OrderItem[]

@@ -32,7 +32,7 @@ export function LanguageSwitcher() {
           className={`px-2 py-1 rounded text-sm font-semibold transition-all ${
             locale === lang.code
               ? 'bg-primary text-light'
-              : 'text-gray-300 hover:text-primary'
+              : 'text-black/80 hover:text-primary'
           }`}
           title={`Switch to ${lang.label}`}
         >

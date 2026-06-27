@@ -48,12 +48,11 @@ export default async function HomePage({
         {/* Premium Hero Section - PDF Design Spec */}
         <section className="relative h-screen min-h-[700px] flex items-center justify-center text-center overflow-hidden bg-white">
           {/* Signature Red Vertical Stripe - Left Side (from PDF) */}
-          <div className="absolute left-0 top-0 bottom-0 w-2 z-30" style={{backgroundColor: '#E50914'}}></div>
           
           {/* Subtle Background Image */}
-          <div className="absolute inset-0 z-0 opacity-10">
+          {/* <div className="absolute inset-0 z-0 opacity-10">
             <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920')] bg-cover bg-center" />
-          </div>
+          </div> */}
           
           <div className="relative z-20 container-custom px-4 animate-fade-in">
             {/* Bold Title - Deep Black #1A1A1A */}
@@ -111,7 +110,6 @@ export default async function HomePage({
         {/* Premium Why Us Section - Clean White Background */}
         <section className="py-20 bg-white relative overflow-hidden">
           {/* Signature Red Stripe - Right Side */}
-          <div className="absolute right-0 top-0 bottom-0 w-2 z-10" style={{backgroundColor: '#E50914'}}></div>
           
           <div className="container-custom">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
@@ -145,7 +143,6 @@ export default async function HomePage({
         {/* Premium Categories Grid - Pure White Background */}
         <section className="py-20 bg-white relative overflow-hidden">
           {/* Signature Red Stripe - Left Side */}
-          <div className="absolute left-0 top-0 bottom-0 w-2 z-10" style={{backgroundColor: '#E50914'}}></div>
           
           <div className="container-custom">
             <h2 className="text-5xl font-cairo font-black text-center mb-4 tracking-tight" style={{color: '#1A1A1A'}}>
@@ -176,10 +173,7 @@ export default async function HomePage({
         {/* Premium Featured Items - High Contrast Design */}
         {featuredItems.length > 0 && (
           <section className="py-20 relative overflow-hidden" style={{backgroundColor: '#1A1A1A'}}>
-            {/* Signature Red Stripes */}
-            <div className="absolute left-0 top-0 bottom-0 w-1" style={{backgroundColor: '#E50914'}}></div>
-            <div className="absolute right-0 top-0 bottom-0 w-1" style={{backgroundColor: '#E50914'}}></div>
-            
+           
             <div className="container-custom">
               <div className="text-center mb-16">
                 <h2 className="text-5xl font-cairo font-black mb-4 tracking-tight text-white">{t('featured')}</h2>
@@ -248,7 +242,7 @@ export default async function HomePage({
         {/* Bold CTA Section - Pure White with Red Accent */}
         <section className="py-20 bg-white relative overflow-hidden border-t-4" style={{borderTopColor: '#E50914'}}>
           {/* Signature Red Stripe */}
-          <div className="absolute left-0 top-0 bottom-0 w-2 z-10" style={{backgroundColor: '#E50914'}}></div>
+          {/* <div className="absolute left-0 top-0 bottom-0 w-2 z-10" style={{backgroundColor: '#E50914'}}></div> */}
           
           <div className="container-custom text-center relative z-20">
             <h2 className="text-5xl md:text-6xl font-cairo font-black mb-6 tracking-tight" style={{color: '#1A1A1A'}}>

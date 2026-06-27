@@ -22,7 +22,7 @@ interface MenuItem {
   description: string
   price: number
   category: string
-  imageUrl: string
+  imageUrl: string | null
   isAvailable: boolean
 }
 
@@ -39,25 +39,45 @@ export default function MenuManagementPage() {
     name: '',
     description: '',
     price: '',
-    category: 'sandwichs',
+    category: 'RotiDishes',
     imageUrl: '',
     isAvailable: true,
   })
 
-  const { startUpload } = useUploadThing('menuItemImage', {
-    onClientUploadComplete: (res) => {
-      if (res && res[0]) {
-        setFormData({ ...formData, imageUrl: res[0].url })
-        setImagePreview(res[0].url)
-        toast.success('Image uploaded!')
-      }
-      setUploadingImage(false)
-    },
-    onUploadError: (error: Error) => {
-      toast.error(`Upload failed: ${error.message}`)
-      setUploadingImage(false)
-    },
-  })
+ // Remove this:
+// import { useUploadThing } from '@/lib/uploadthing'
+
+// Replace handleFileUpload with:
+const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0]
+  if (!file) return
+
+  if (!file.type.startsWith('image/')) {
+    toast.error('Please select an image file')
+    return
+  }
+
+  if (file.size > 4 * 1024 * 1024) {
+    toast.error('Image size must be less than 4MB')
+    return
+  }
+
+  setUploadingImage(true)
+
+  const reader = new FileReader()
+  reader.onloadend = () => {
+    const base64 = reader.result as string
+    setFormData(prev => ({ ...prev, imageUrl: base64 }))
+    setImagePreview(base64)
+    setUploadingImage(false)
+    toast.success('Image ready!')
+  }
+  reader.onerror = () => {
+    toast.error('Failed to read image')
+    setUploadingImage(false)
+  }
+  reader.readAsDataURL(file)
+}
 
   useEffect(() => {
     if (status === 'unauthenticated') {
@@ -83,25 +103,6 @@ export default function MenuManagementPage() {
     }
   }
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    // Validate file type
-    if (!file.type.startsWith('image/')) {
-      toast.error('Please select an image file')
-      return
-    }
-
-    // Validate file size (max 4MB)
-    if (file.size > 4 * 1024 * 1024) {
-      toast.error('Image size must be less than 4MB')
-      return
-    }
-
-    setUploadingImage(true)
-    await startUpload([file])
-  }
 
   const clearImage = () => {
     setFormData({ ...formData, imageUrl: '' })
@@ -112,10 +113,10 @@ export default function MenuManagementPage() {
     e.preventDefault()
 
     // Validate that an image has been uploaded
-    if (!formData.imageUrl) {
-      toast.error('Please upload an image')
-      return
-    }
+    // if (!formData.imageUrl) {
+    //   toast.error('Please upload an image')
+    //   return
+    // }
 
     try {
       const url = editingItem ? `/api/admin/menu/${editingItem.id}` : '/api/admin/menu'
@@ -137,7 +138,7 @@ export default function MenuManagementPage() {
         name: '',
         description: '',
         price: '',
-        category: 'mains',
+        category: 'RotiDishes',
         imageUrl: '',
         isAvailable: true,
       })
@@ -154,7 +155,7 @@ export default function MenuManagementPage() {
       description: item.description,
       price: item.price.toString(),
       category: item.category,
-      imageUrl: item.imageUrl,
+      imageUrl: item.imageUrl || '',
       isAvailable: item.isAvailable,
     })
     setImagePreview(item.imageUrl)
@@ -222,7 +223,7 @@ export default function MenuManagementPage() {
                   name: '',
                   description: '',
                   price: '',
-                  category: 'sandwichs',
+                  category: 'RotiDishes',
                   imageUrl: '',
                   isAvailable: true,
                 })
@@ -240,12 +241,18 @@ export default function MenuManagementPage() {
             {menuItems.map((item) => (
               <div key={item.id} className="card overflow-hidden">
                 <div className="relative h-48">
-                  <Image
-                    src={item.imageUrl}
-                    alt={item.name}
-                    fill
-                    className="object-cover"
-                  />
+                  {item.imageUrl ? (
+                    <Image
+                      src={item.imageUrl}
+                      alt={item.name}
+                      fill
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
+                      <span className="text-gray-500">No Image</span>
+                    </div>
+                  )}
                   {!item.isAvailable && (
                     <div className="absolute inset-0 bg-dark/70 flex items-center justify-center">
                       <span className="text-light font-semibold">Unavailable</span>
@@ -349,14 +356,9 @@ export default function MenuManagementPage() {
                     className="input-field"
                     required
                   >
-                    <option value="soupes">Soupes (Soups)</option>
-                    <option value="sandwichs">Sandwichs (Sandwiches)</option>
-                    <option value="plats-riz">Plats de Riz Blanc (White Rice Plates)</option>
-                    <option value="nasi">Nasi (Rice)</option>
-                    <option value="bami">Bami (Noodles)</option>
-                    <option value="mix">Mix Plates</option>
-                    <option value="extras">Extras</option>
-                    <option value="boissons">Boissons (Drinks)</option>
+                    <option value="roti">Roti Dishes</option>
+                    <option value="rice-noodle">Rice & Noodle Dishes</option>
+                    <option value="side-snack">Side & Snack</option>
                   </select>
                 </div>
               </div>

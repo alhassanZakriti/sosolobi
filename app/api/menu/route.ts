@@ -3,6 +3,15 @@ import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 
+// In next.config.js or your route handler
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '10mb', // base64 images are ~33% larger than original
+    },
+  },
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)

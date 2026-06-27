@@ -29,14 +29,9 @@ function MenuContent() {
   
   const categories = [
     { label: t('all'), value: '', emoji: '🍽️' },
-    { label: t('soupes'), value: 'soupes', emoji: '🥣' },
-    { label: t('sandwichs'), value: 'sandwichs', emoji: '🥪' },
-    { label: t('plats-riz'), value: 'plats-riz', emoji: '🍚' },
-    { label: t('nasi'), value: 'nasi', emoji: '🍛' },
-    { label: t('bami'), value: 'bami', emoji: '🍜' },
-    { label: t('mix'), value: 'mix', emoji: '🔀' },
-    { label: t('extras'), value: 'extras', emoji: '➕' },
-    { label: t('boissons'), value: 'boissons', emoji: '🥤' },
+    { label: t('RotiDishes'), value: 'rotidishes', emoji: '' },
+    { label: t('RicenNoddleDishes'), value: 'rice-noodle', emoji: '' },
+    { label: t('SideSnack'), value: 'side-snack', emoji: '' },
   ]
   
   const [menuItems, setMenuItems] = useState<MenuItem[]>([])
@@ -112,19 +107,18 @@ function MenuContent() {
 
           {/* Sticky Category Tabs */}
           <div className="sticky top-20 z-40 bg-gray-50/95 backdrop-blur-md py-4 -mx-4 px-4 mb-12 border-b border-gray-200">
-            <div className="flex flex-wrap justify-center gap-3 animate-slide-up">
+            <div className="flex flex-wrap justify-center gap-3 animate-slide-up ">
               {categories.map((category, index) => (
                 <button
                   key={category.value}
                   onClick={() => setSelectedCategory(category.value)}
-                  className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow-md animate-fade-in ${
+                  className={`px-4 py-2 rounded-full font-semibold transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow-md animate-fade-in ${
                     selectedCategory === category.value
                       ? 'bg-primary text-light scale-110 shadow-lg'
                       : 'bg-white text-dark hover:bg-gray-100 hover:scale-105'
                   }`}
                   style={{animationDelay: `${index * 0.05}s`}}
                 >
-                  <span className="text-xl">{category.emoji}</span>
                   <span>{category.label}</span>
                 </button>
               ))}

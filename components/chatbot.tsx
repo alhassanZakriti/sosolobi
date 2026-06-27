@@ -119,292 +119,91 @@ export default function Chatbot() {
     setCurrentStep('itemSelection')
   }
 
-  const handleItemSelection = (itemId: string) => {
-    if (itemId === 'view-menu') {
-      showFullMenu()
-      return
-    }
-
-    const item = ALL_ITEMS.find(i => i.id === itemId)
-    if (!item) return
-
-    addMessage(`${item.name} – ${item.price} DH`, 'user')
-    
-    setSelectedItems(prev => {
-      const existing = prev.find(i => i.name === item.name)
-      if (existing) {
-        return prev.map(i => i.name === item.name ? { ...i, quantity: i.quantity + 1 } : i)
-      }
-      return [...prev, { name: item.name, price: item.price, quantity: 1 }]
-    })
-
-    const response = t('excellent_choice')
-    const buttons: ButtonOption[] = [
-      { label: t('add_bakabana'), value: 'add-bakabana' },
-      { label: t('no_thanks'), value: 'no-upsell' },
-    ]
-    
-    addMessage(response, 'bot', buttons)
-    setCurrentStep('upsell')
-  }
-
-  const showFullMenu = () => {
-    addMessage(t('view_full_menu'), 'user')
-    
-    let menuText = t('view_full_menu') + "\n\n"
-    menuText += "**Category A — Roti Dishes**\n"
-    MENU_ITEMS['category-a'].forEach(item => {
-      menuText += `• ${item.name} — ${item.price} DH\n  _${item.description}_\n\n`
-    })
-    
-    menuText += "\n**Category B — Rice & Noodle Dishes**\n"
-    MENU_ITEMS['category-b'].forEach(item => {
-      menuText += `• ${item.name} — ${item.price} DH\n  _${item.description}_\n\n`
-    })
-    
-    menuText += "\n**Category C — Sides & Snacks**\n"
-    MENU_ITEMS['category-c'].forEach(item => {
-      menuText += `• ${item.name} — ${item.price} DH\n  _${item.description}_\n\n`
-    })
-
-    addMessage(menuText, 'bot')
-    
-    // Add quick selection buttons
-    setTimeout(() => {
-      addMessage(t('which_order'), 'bot', [
-        { label: t('roti_chicken'), value: 'roti-kip' },
-        { label: t('nasi_goreng'), value: 'nasi-goreng' },
-        { label: 'Pom – 95 DH', value: 'pom' },
-        { label: t('bara'), value: 'bara' },
-      ])
-    }, 500)
-  }
-
-  const handleUpsell = (choice: string) => {
-    if (choice === 'add-bakabana') {
-      addMessage(t('add_bakabana'), 'user')
-      const bakabana = ALL_ITEMS.find(i => i.id === 'bakabana')
-      if (bakabana) {
-        setSelectedItems(prev => [...prev, { name: bakabana.name, price: bakabana.price, quantity: 1 }])
-      }
-    } else {
-      addMessage(t('no_thanks'), 'user')
-    }
-
-    proceedToContactDetails()
-  }
-
-  const proceedToContactDetails = () => {
-    const addressRequired = orderType === 'delivery'
-    const response = addressRequired
-      ? t('contact_details_delivery')
-      : t('contact_details')
-    
-    addMessage(response, 'bot')
-    addMessage(t('ask_name'), 'bot')
-    setCurrentStep('contactDetails')
-    setWaitingForInput('name')
-  }
-
-  const handleContactInfo = (value: string) => {
-    if (waitingForInput === 'name') {
-      setCustomerInfo(prev => ({ ...prev, name: value }))
-      addMessage(value, 'user')
-      addMessage(t('ask_phone'), 'bot')
-      setWaitingForInput('phone')
-    } else if (waitingForInput === 'phone') {
-      setCustomerInfo(prev => ({ ...prev, phone: value }))
-      addMessage(value, 'user')
-      
-      if (orderType === 'delivery') {
-        addMessage(t('ask_address'), 'bot')
-        setWaitingForInput('address')
-      } else {
-        setWaitingForInput(null)
-        showOrderConfirmation()
-      }
-    } else if (waitingForInput === 'address') {
-      setCustomerInfo(prev => ({ ...prev, address: value }))
-      addMessage(value, 'user')
-      setWaitingForInput(null)
-      showOrderConfirmation()
-    }
-  }
-
-  const showOrderConfirmation = () => {
-    const total = selectedItems.reduce((sum, item) => sum + (item.price * item.quantity), 0)
-    
-    let confirmText = t('order_received') + "\n\n"
-    confirmText += t('order_summary') + "\n"
-    selectedItems.forEach(item => {
-      confirmText += `• ${item.name} x${item.quantity} — ${item.price * item.quantity} DH\n`
-    })
-    confirmText += `\n${t('total', { total })}\n\n`
-    confirmText += `📞 ${customerInfo.phone}\n`
-    if (orderType === 'delivery' && customerInfo.address) {
-      confirmText += `📍 ${customerInfo.address}\n`
-    }
-    confirmText += `\n${t('confirmation_sent')}`
-    
-    addMessage(confirmText, 'bot')
-    setCurrentStep('complete')
-
-    // Here you would send the order to your backend
-    submitOrder(total)
-  }
-
-  const submitOrder = async (total: number) => {
-    const orderData = {
-      customerName: customerInfo.name,
-      phoneNumber: customerInfo.phone,
-      deliveryAddress: orderType === 'delivery' ? customerInfo.address : 'Pickup',
-      orderType: orderType,
-      items: selectedItems,
-      totalPrice: total,
-    }
-    
-    try {
-      const response = await fetch('/api/chatbot/orders', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(orderData),
-      })
-      
-      const result = await response.json()
-      
-      if (response.ok) {
-        console.log('Order submitted successfully:', result)
-      } else {
-        console.error('Error submitting order:', result.error)
-      }
-    } catch (error) {
-      console.error('Failed to submit order:', error)
+  const handleButtonClick = (value: string, label: string) => {
+    if (currentStep === 'orderType') {
+      handleOrderTypeSelection(value as 'pickup' | 'delivery')
+    } else if (currentStep === 'itemSelection') {
+      addMessage(label, 'user')
+      addMessage(t('order_confirmation'), 'bot')
+      setCurrentStep('contactDetails')
+      setWaitingForInput('name')
+      addMessage(t('ask_name'), 'bot')
     }
   }
 
   const handleSend = () => {
     if (!inputValue.trim()) return
 
-    const message = inputValue.trim()
-    setInputValue('')
-
-    if (waitingForInput) {
-      handleContactInfo(message)
-      return
-    }
-
-    addMessage(message, 'user')
-
-    // Simple intent matching
-    if (currentStep === 'itemSelection') {
-      const lowerMessage = message.toLowerCase()
-      const matchedItem = ALL_ITEMS.find(item => 
-        item.name.toLowerCase().includes(lowerMessage) ||
-        lowerMessage.includes(item.id.replace('-', ' '))
-      )
+    addMessage(inputValue, 'user')
+    
+    if (waitingForInput === 'name') {
+      setCustomerInfo(prev => ({ ...prev, name: inputValue }))
+      setWaitingForInput('phone')
+      addMessage(t('ask_phone'), 'bot')
+    } else if (waitingForInput === 'phone') {
+      setCustomerInfo(prev => ({ ...prev, phone: inputValue }))
       
-      if (matchedItem) {
-        handleItemSelection(matchedItem.id)
+      if (orderType === 'delivery') {
+        setWaitingForInput('address')
+        addMessage(t('ask_address'), 'bot')
       } else {
-        addMessage(t('not_found'), 'bot', [
-          { label: t('view_full_menu'), value: 'view-menu' },
-        ])
+        addMessage(t('thank_you'), 'bot')
+        setCurrentStep('complete')
+        setWaitingForInput(null)
       }
-    } else {
-      addMessage(t('not_understand'), 'bot')
-      setTimeout(() => sendGreeting(), 1000)
+    } else if (waitingForInput === 'address') {
+      setCustomerInfo(prev => ({ ...prev, address: inputValue }))
+      addMessage(t('thank_you'), 'bot')
+      setCurrentStep('complete')
+      setWaitingForInput(null)
     }
+
+    setInputValue('')
   }
 
-  const handleButtonClick = (value: string) => {
-    if (currentStep === 'orderType') {
-      handleOrderTypeSelection(value as 'pickup' | 'delivery')
-    } else if (currentStep === 'itemSelection') {
-      handleItemSelection(value)
-    } else if (currentStep === 'upsell') {
-      handleUpsell(value)
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      handleSend()
     }
-  }
-
-  const formatMessageText = (text: string) => {
-    // Simple markdown-like formatting
-    return text
-      .split('\n')
-      .map((line, i) => {
-        if (line.startsWith('**') && line.endsWith('**')) {
-          return <strong key={i}>{line.slice(2, -2)}</strong>
-        }
-        if (line.startsWith('• ')) {
-          return <li key={i} className="ml-4">{line.slice(2)}</li>
-        }
-        if (line.startsWith('_') && line.endsWith('_')) {
-          return <em key={i} className="text-xs text-gray-600">{line.slice(1, -1)}</em>
-        }
-        return <span key={i}>{line}</span>
-      })
-      .reduce((acc, curr, i) => {
-        if (i > 0) acc.push(<br key={`br-${i}`} />)
-        acc.push(curr)
-        return acc
-      }, [] as React.ReactNode[])
   }
 
   return (
     <>
-      {/* Floating Chat Button - Strong Red per Client Spec */}
+      {/* Chat Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 text-white rounded-full p-4 shadow-lg transition-all duration-300 hover:scale-110"
-        style={{backgroundColor: '#E50914'}}
+        className="fixed bottom-6 right-6 z-50 bg-primary text-white p-4 rounded-full shadow-lg hover:bg-primary/90 transition-all"
         aria-label="Open chat"
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
+        {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6" />}
       </button>
 
-      {/* Chat Window - White with Black Text per Client Spec */}
+      {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-96 h-[600px] bg-white rounded-lg shadow-2xl flex flex-col overflow-hidden border-2" style={{borderColor: '#1A1A1A'}}>
-          {/* Header - Strong Red Background */}
-          <div className="text-white p-4 flex items-center justify-between" style={{backgroundColor: '#E50914'}}>
-            <div>
-              <h3 className="font-bold text-lg">{t('assistant_name')} 🌿</h3>
-              <p className="text-xs opacity-90">{t('assistant_tagline')}</p>
-            </div>
-            <button onClick={() => setIsOpen(false)} className="hover:bg-white/20 rounded-full p-1">
-              <X size={20} />
-            </button>
+        <div className="fixed bottom-24 right-6 z-50 w-96 h-[600px] bg-white dark:bg-gray-800 rounded-lg shadow-2xl flex flex-col">
+          {/* Header */}
+          <div className="bg-primary text-white p-4 rounded-t-lg">
+            <h3 className="font-bold text-lg">{t('title')}</h3>
+            <p className="text-sm opacity-90">{t('subtitle')}</p>
           </div>
 
-          {/* Messages - Clean White Background */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white">
+          {/* Messages */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-              >
-                <div
-                  className={`max-w-[80%] rounded-lg px-4 py-2 ${
-                    message.sender === 'user'
-                      ? 'text-white rounded-br-none'
-                      : 'bg-gray-50 rounded-bl-none shadow-sm'
-                  }`}
-                  style={message.sender === 'user' ? {backgroundColor: '#E50914', color: '#FFFFFF'} : {color: '#1A1A1A'}}
-                >
-                  <div className="text-sm whitespace-pre-wrap">
-                    {formatMessageText(message.text)}
-                  </div>
+              <div key={message.id} className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <div className={`max-w-[80%] ${message.sender === 'user' ? 'bg-primary text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'} rounded-lg p-3`}>
+                  <p className="text-sm">{message.text}</p>
                   {message.buttons && message.buttons.length > 0 && (
-                    <div className="mt-3 space-y-2">
-                      {message.buttons.map((button, idx) => (
+                    <div className="flex flex-col gap-2 mt-3">
+                      {message.buttons.map((button, index) => (
                         <button
-                          key={idx}
-                          onClick={() => handleButtonClick(button.value)}
-                          className="w-full text-left hover:shadow-md border rounded-lg px-3 py-2 text-sm transition-all font-bold"
-                          style={{backgroundColor: '#FFFFFF', color: '#1A1A1A', borderColor: '#E50914'}}
+                          key={index}
+                          onClick={() => handleButtonClick(button.value, button.label)}
+                          className="bg-white dark:bg-gray-600 text-gray-900 dark:text-white px-4 py-2 rounded hover:bg-gray-50 dark:hover:bg-gray-500 transition-colors text-sm"
                         >
                           {button.label}
+                          {button.price && <span className="ml-2 font-bold">MAD {button.price}</span>}
                         </button>
                       ))}
                     </div>
@@ -415,25 +214,24 @@ export default function Chatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input - Clean White with Red Accent */}
-          <div className="border-t-2 p-4 bg-white" style={{borderColor: '#E50914'}}>
-            <div className="flex items-center space-x-2">
+          {/* Input */}
+          <div className="border-t dark:border-gray-700 p-4">
+            <div className="flex gap-2">
               <input
                 ref={inputRef}
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+                onKeyPress={handleKeyPress}
                 placeholder={t('type_message')}
-                className="flex-1 border-2 rounded-full px-4 py-2 focus:outline-none focus:ring-2 text-sm"
-                style={{borderColor: '#1A1A1A', color: '#1A1A1A'}}
+                className="flex-1 px-4 py-2 border dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:text-white"
               />
               <button
                 onClick={handleSend}
-                className="text-white rounded-full p-2 transition-colors hover:opacity-90"
-                style={{backgroundColor: '#E50914'}}
+                className="bg-primary text-white p-2 rounded-lg hover:bg-primary/90 transition-colors"
+                aria-label="Send message"
               >
-                <Send size={20} />
+                <Send className="w-5 h-5" />
               </button>
             </div>
           </div>
