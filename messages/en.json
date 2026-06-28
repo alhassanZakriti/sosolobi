@@ -199,7 +199,18 @@
     "confirmation_sent": "🎉 We will send a confirmation to your phone right away. Enjoy your meal!",
     "not_found": "I couldn't find that item. Would you like to see the full menu?",
     "not_understand": "I'm not sure I understand. Let me help you from the start.",
-    "which_order": "Which one would you like to order?"
+    "which_order": "Which one would you like to order?",
+    "full_menu_title": "Full Menu",
+    "full_menu_prompt": "Here's our full menu! Tap + to add items — you can select as many as you like. Use the Done button when you're ready.",
+    "category_roti": "Roti Dishes",
+    "category_rice_noodles": "Rice & Noodle Dishes",
+    "category_sides": "Sides & Snacks",
+    "item_added": "Added {name} to your order",
+    "add_more": "➕ Add more items",
+    "continue_checkout": "✅ Continue to checkout",
+    "done_selecting": "Done — {count} items ({total} DH)",
+    "selected_count": "{count} items selected · {total} DH",
+    "no_items_selected": "Select at least one item"
   },
   "categories": {
     "soupes": "Soups",

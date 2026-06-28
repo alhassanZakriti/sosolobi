@@ -196,7 +196,18 @@
     "confirmation_sent": "🎉 Nous vous enverrons une confirmation sur votre téléphone immédiatement. Bon appétit!",
     "not_found": "Je n'ai pas trouvé cet article. Souhaitez-vous voir le menu complet?",
     "not_understand": "Je ne suis pas sûr de comprendre. Laissez-moi vous aider depuis le début.",
-    "which_order": "Lequel souhaitez-vous commander?"
+    "which_order": "Lequel souhaitez-vous commander?",
+    "full_menu_title": "Menu Complet",
+    "full_menu_prompt": "Voici notre menu complet ! Appuyez sur + pour ajouter des plats — vous pouvez en sélectionner autant que vous voulez. Appuyez sur Terminé quand vous êtes prêt.",
+    "category_roti": "Plats Roti",
+    "category_rice_noodles": "Riz & Nouilles",
+    "category_sides": "Accompagnements & Snacks",
+    "item_added": "{name} ajouté à votre commande",
+    "add_more": "➕ Ajouter d'autres plats",
+    "continue_checkout": "✅ Continuer vers le paiement",
+    "done_selecting": "Terminé — {count} articles ({total} DH)",
+    "selected_count": "{count} articles · {total} DH",
+    "no_items_selected": "Sélectionnez au moins un article"
   },
   "categories": {
     "soupes": "Soupes",

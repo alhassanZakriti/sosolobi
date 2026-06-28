@@ -195,7 +195,18 @@
     "confirmation_sent": "🎉 We sturen direct een bevestiging naar uw telefoon. Eet smakelijk!",
     "not_found": "Ik kon dat item niet vinden. Wilt u het volledige menu zien?",
     "not_understand": "Ik begrijp het niet zeker. Laat me u vanaf het begin helpen.",
-    "which_order": "Welke wilt u bestellen?"
+    "which_order": "Welke wilt u bestellen?",
+    "full_menu_title": "Volledig Menu",
+    "full_menu_prompt": "Hier is ons volledige menu! Tik op + om items toe te voegen — u kunt er zoveel selecteren als u wilt. Druk op Klaar wanneer u klaar bent.",
+    "category_roti": "Roti Gerechten",
+    "category_rice_noodles": "Rijst & Noedel Gerechten",
+    "category_sides": "Bijgerechten & Snacks",
+    "item_added": "{name} toegevoegd aan uw bestelling",
+    "add_more": "➕ Meer items toevoegen",
+    "continue_checkout": "✅ Doorgaan naar afrekenen",
+    "done_selecting": "Klaar — {count} items ({total} DH)",
+    "selected_count": "{count} items · {total} DH",
+    "no_items_selected": "Selecteer minstens één item"
   },
   "categories": {
     "soupes": "Soepen",
