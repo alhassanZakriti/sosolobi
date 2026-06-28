@@ -120,9 +120,9 @@ export default function MenuPage() {
     toast.success(`${item.name} added to cart!`)
   }
 
-  const displayCategories = selectedCategory === 'all' 
-    ? Object.entries(MENU_ITEMS)
-    : [[selectedCategory, MENU_ITEMS[selectedCategory as keyof typeof MENU_ITEMS]]]
+  const displayCategories = Object.entries(MENU_ITEMS).filter(
+    ([key]) => selectedCategory === 'all' || key === selectedCategory
+  )
 
   return (
     <div className="min-h-screen flex flex-col bg-white">

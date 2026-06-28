@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
-import {prisma} from '@/lib/prisma'
-import { sendOrderViaWhatsApp } from '@/lib/whatsapp'
+import { prisma } from '@/lib/prisma'
 
 export async function POST(request: Request) {
   try {
@@ -15,6 +14,21 @@ export async function POST(request: Request) {
       )
     }
 
+    // Resolve menu items by name (chatbot sends item names, not IDs)
+    const resolvedItems = await Promise.all(
+      items.map(async (item: { name: string; quantity: number; price: number }) => {
+        const menuItem = await prisma.menuItem.findFirst({ where: { name: item.name } })
+        if (!menuItem) {
+          throw new Error(`Unknown menu item: ${item.name}`)
+        }
+        return {
+          menuItemId: menuItem.id,
+          quantity: item.quantity,
+          unitPrice: item.price,
+        }
+      })
+    )
+
     // Create order in database
     const order = await prisma.order.create({
       data: {
@@ -23,59 +37,18 @@ export async function POST(request: Request) {
         deliveryAddress: orderType === 'delivery' ? deliveryAddress : 'Pickup',
         totalPrice,
         status: 'PENDING',
-        orderItems: {
-          create: items.map((item: any) => ({
-            quantity: item.quantity,
-            price: item.price,
-            menuItem: {
-              connectOrCreate: {
-                where: { name: item.name },
-                create: {
-                  name: item.name,
-                  price: item.price,
-                  category: 'ROTI', // Default category, adjust as needed
-                  available: true,
-                },
-              },
-            },
-          })),
+        items: {
+          create: resolvedItems,
         },
       },
       include: {
-        orderItems: {
+        items: {
           include: {
             menuItem: true,
           },
         },
       },
     })
-
-    // Prepare WhatsApp message
-    const orderTypeOne = deliveryAddress === 'Pickup' ? 'Pickup' : 'Delivery'
-    let message = `🌿 *New Order from Suriname Kitchen Chatbot* 🌿\n\n`
-    message += `*Order #${order.id}*\n\n`
-    message += `👤 Customer: ${customerName}\n`
-    message += `📞 Phone: ${phoneNumber}\n`
-    message += `📦 Type: ${orderTypeOne}\n`
-    
-    if (orderTypeOne === 'Delivery') {
-      message += `📍 Address: ${deliveryAddress}\n`
-    }
-    
-    message += `\n*Order Items:*\n`
-    items.forEach((item: any) => {
-      message += `• ${item.name} x${item.quantity} — ${item.price * item.quantity} DH\n`
-    })
-    
-    message += `\n*Total: ${totalPrice} DH*\n\n`
-    message += `Please confirm this order.`
-
-    // Send WhatsApp confirmation to restaurant
-    await sendOrderViaWhatsApp(phoneNumber, message)
-
-    // Send confirmation to customer
-    const customerMessage = `🎉 Thank you for your order!\n\nYour order #${order.id} has been received.\n\nTotal: ${totalPrice} DH\n\nWe will contact you shortly to confirm.`
-    await sendOrderViaWhatsApp(phoneNumber, customerMessage)
 
     return NextResponse.json({
       success: true,
