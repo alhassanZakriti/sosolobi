@@ -56,7 +56,7 @@ export default async function HomePage({
           
           <div className="relative z-20 container-custom px-4 animate-fade-in">
             {/* Bold Title - Deep Black #1A1A1A */}
-            <h1 className="text-6xl md:text-8xl font-cairo font-black mb-6 animate-slide-up leading-tight tracking-tight" style={{color: '#1A1A1A'}}>
+            <h1 className="text-6xl md:text-6xl font-cairo font-black mb-6 animate-slide-up leading-tight tracking-tight" style={{color: '#1A1A1A'}}>
               {t('hero_title')}
             </h1>
             <p className="text-xl md:text-2xl mb-10 max-w-3xl mx-auto font-medium animate-slide-up" style={{color: '#1A1A1A', animationDelay: '0.1s'}}>

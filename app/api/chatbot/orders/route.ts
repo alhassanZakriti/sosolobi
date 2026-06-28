@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
-import prisma from '@/lib/prisma'
-import { sendWhatsAppMessage } from '@/lib/whatsapp'
+import {prisma} from '@/lib/prisma'
+import { sendOrderViaWhatsApp } from '@/lib/whatsapp'
 
 export async function POST(request: Request) {
   try {
@@ -51,14 +51,14 @@ export async function POST(request: Request) {
     })
 
     // Prepare WhatsApp message
-    const orderType = deliveryAddress === 'Pickup' ? 'Pickup' : 'Delivery'
+    const orderTypeOne = deliveryAddress === 'Pickup' ? 'Pickup' : 'Delivery'
     let message = `🌿 *New Order from Suriname Kitchen Chatbot* 🌿\n\n`
     message += `*Order #${order.id}*\n\n`
     message += `👤 Customer: ${customerName}\n`
     message += `📞 Phone: ${phoneNumber}\n`
-    message += `📦 Type: ${orderType}\n`
+    message += `📦 Type: ${orderTypeOne}\n`
     
-    if (orderType === 'Delivery') {
+    if (orderTypeOne === 'Delivery') {
       message += `📍 Address: ${deliveryAddress}\n`
     }
     
@@ -71,11 +71,11 @@ export async function POST(request: Request) {
     message += `Please confirm this order.`
 
     // Send WhatsApp confirmation to restaurant
-    await sendWhatsAppMessage(phoneNumber, message)
+    await sendOrderViaWhatsApp(phoneNumber, message)
 
     // Send confirmation to customer
     const customerMessage = `🎉 Thank you for your order!\n\nYour order #${order.id} has been received.\n\nTotal: ${totalPrice} DH\n\nWe will contact you shortly to confirm.`
-    await sendWhatsAppMessage(phoneNumber, customerMessage)
+    await sendOrderViaWhatsApp(phoneNumber, customerMessage)
 
     return NextResponse.json({
       success: true,

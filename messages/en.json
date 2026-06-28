@@ -168,10 +168,14 @@
     "join_journey": "Join Our Journey",
     "join_journey_desc": "Whether you're dining with us or ordering delivery, we're excited to serve you and share our love for Surinamese food with you."
   },
-  "chatbot": {
+  "chatbot": {  
+    "title": "Suri - Your Suriname Kitchen Assistant",
+    "subtitle": "Order your favorite Surinamese dishes with ease",
     "assistant_name": "Suri",
+    "thank_you": "Thank you for your order! 🎉",
     "assistant_tagline": "Your Suriname Kitchen Assistant",
     "open_chat": "Open chat",
+    "order_confirmation": "Order Confirmation",
     "type_message": "Type a message...",
     "greeting": "Welcome to Suriname Kitchen! 🌿 Ready to taste the best Surinamese flavors? Would you like to place an order for **Pickup** or **Delivery**?",
     "pickup": "📦 Pickup",

@@ -106,7 +106,7 @@ function MenuContent() {
           </div>
 
           {/* Sticky Category Tabs */}
-          <div className="sticky top-20 z-40 bg-gray-50/95 backdrop-blur-md py-4 -mx-4 px-4 mb-12 border-b border-gray-200">
+          <div className=" z-40 bg-gray-50/95 backdrop-blur-md py-4 -mx-4 px-4 mb-12 border-b border-gray-200">
             <div className="flex flex-wrap justify-center gap-3 animate-slide-up ">
               {categories.map((category, index) => (
                 <button
