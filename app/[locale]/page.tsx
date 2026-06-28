@@ -191,7 +191,7 @@ export default async function HomePage({
                   >
                     <div className="relative h-64 overflow-hidden">
                       <Image
-                        src={item.imageUrl}
+                        src={item.imageUrl ?? '/images/food/food-1.jpeg'}
                         alt={item.name}
                         fill
                         className="object-cover group-hover:scale-110 transition-transform duration-500"
