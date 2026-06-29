@@ -1,4 +1,5 @@
 import { CartItem } from '@/store/cart'
+import { formatPrice } from '@/lib/utils'
 
 export interface WhatsAppOrderData {
   customerName: string
@@ -64,7 +65,7 @@ export const sendOrderViaWhatsApp = (order: WhatsAppOrderData, locale: Locale = 
   const orderItems = order.items
     .map(
       (item) =>
-        `• ${item.quantity}x ${item.name} — €${(item.price * item.quantity).toFixed(2)}`
+        `• ${item.quantity}x ${item.name} — ${formatPrice(item.price * item.quantity)}`
     )
     .join('\n')
 
@@ -79,7 +80,7 @@ export const sendOrderViaWhatsApp = (order: WhatsAppOrderData, locale: Locale = 
 ${orderItems}
 ──────────────────────
 🛒 *${t.totalItems}:* ${totalItems}
-💰 *${t.totalPrice}:* €${order.totalPrice.toFixed(2)}
+💰 *${t.totalPrice}:* ${formatPrice(order.totalPrice)}
 ──────────────────────
 ⏰ *${t.orderTime}:* ${new Date().toLocaleString(locale === 'en' ? 'en-GB' : locale === 'fr' ? 'fr-FR' : 'nl-NL', {
     day: '2-digit',

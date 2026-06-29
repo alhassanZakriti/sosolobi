@@ -86,7 +86,7 @@ export default function CartPage() {
                         {item.name}
                       </h3>
                       <p className="text-primary font-bold text-lg">
-                        {item.price} MAD
+                        {formatPrice(item.price)}
                       </p>
                     </div>
 
@@ -134,16 +134,16 @@ export default function CartPage() {
                 <div className="space-y-4 mb-8">
                   <div className="flex justify-between text-gray-600 text-lg">
                     <span>Sous-total</span>
-                    <span className="font-semibold">{getTotalPrice()} MAD</span>
+                    <span className="font-semibold">{formatPrice(getTotalPrice())}</span>
                   </div>
                   <div className="flex justify-between text-gray-600 text-lg">
                     <span>Frais de livraison</span>
-                    <span className="font-semibold">10 MAD</span>
+                    <span className="font-semibold">{formatPrice(10)}</span>
                   </div>
                   <div className="border-t-2 border-gray-200 pt-4 flex justify-between text-2xl font-bold">
                     <span className="text-dark">Total</span>
                     <span className="text-primary">
-                      {getTotalPrice() + 10} MAD
+                      {formatPrice(getTotalPrice() + 10)}
                     </span>
                   </div>
                 </div>

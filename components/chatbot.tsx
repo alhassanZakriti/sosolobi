@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { X, MessageCircle, Send, Check, Minus, Plus } from 'lucide-react'
+import { formatPrice } from '@/lib/utils'
 
 interface Message {
   id: string
@@ -210,11 +211,11 @@ export default function Chatbot() {
     setShowMenuPanel(false)
 
     const summary = selectedItems
-      .map((item) => `• ${item.name} x${item.quantity} — ${item.price * item.quantity} DH`)
+      .map((item) => `• ${item.name} x${item.quantity} — ${formatPrice(item.price * item.quantity)}`)
       .join('\n')
 
     addMessage(
-      `${t('order_summary')}\n${summary}\n${t('total', { total: getTotalPrice() })}`,
+      `${t('order_summary')}\n${summary}\n${t('total', { total: formatPrice(getTotalPrice()) })}`,
       'bot'
     )
 
@@ -381,7 +382,7 @@ export default function Chatbot() {
                         >
                           {button.label}
                           {button.price != null && (
-                            <span className="ml-2 font-bold">{button.price} DH</span>
+                            <span className="ml-2 font-bold">{formatPrice(button.price)}</span>
                           )}
                         </button>
                       ))}
@@ -426,7 +427,7 @@ export default function Chatbot() {
                                   {item.name}
                                 </p>
                                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                                  {item.price} DH
+                                  {formatPrice(item.price)}
                                 </p>
                               </button>
 
@@ -474,7 +475,7 @@ export default function Chatbot() {
                     <p className="text-xs text-gray-600 dark:text-gray-300">
                       {t('selected_count', {
                         count: getTotalItemCount(),
-                        total: getTotalPrice(),
+                        total: formatPrice(getTotalPrice()),
                       })}
                     </p>
                   )}
@@ -486,7 +487,7 @@ export default function Chatbot() {
                     {selectedItems.length > 0
                       ? t('done_selecting', {
                           count: getTotalItemCount(),
-                          total: getTotalPrice(),
+                          total: formatPrice(getTotalPrice()),
                         })
                       : t('no_items_selected')}
                   </button>

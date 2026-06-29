@@ -6,6 +6,7 @@ import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { prisma } from '@/lib/prisma'
 import { getTranslations } from 'next-intl/server'
+import { formatPrice } from '@/lib/utils'
 
 // Force dynamic rendering to avoid database queries during build
 export const dynamic = 'force-dynamic'
@@ -213,7 +214,7 @@ export default async function HomePage({
                       </p>
                       <div className="flex items-center justify-between">
                         <span className="text-3xl font-black" style={{color: '#E50914'}}>
-                          {item.price} DH
+                          {formatPrice(item.price)}
                         </span>
                         <Link href={`/${locale}/menu`}>
                           <Button size="sm" className="group/btn text-white font-bold" style={{backgroundColor: '#1A1A1A'}}>

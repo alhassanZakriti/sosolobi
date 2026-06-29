@@ -63,7 +63,7 @@ export function MenuItemCard({
         <p className="text-gray-600 text-sm mb-4 line-clamp-2">{description}</p>
         
         <div className="flex items-center justify-between">
-          <span className="text-2xl font-bold text-primary">{price} MAD</span>
+          <span className="text-2xl font-bold text-primary">{formatPrice(price)}</span>
           <Button
             onClick={handleAddToCart}
             disabled={!isAvailable || isAdding}

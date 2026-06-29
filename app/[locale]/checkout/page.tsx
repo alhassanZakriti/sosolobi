@@ -233,7 +233,7 @@ export default function CheckoutPage() {
                           {item.quantity}x {item.name}
                         </span>
                         <span className="font-bold text-dark">
-                          {item.price * item.quantity} MAD
+                          {formatPrice(item.price * item.quantity)}
                         </span>
                       </div>
                     ))}
@@ -251,15 +251,15 @@ export default function CheckoutPage() {
                   <div className="space-y-4 mb-8">
                     <div className="flex justify-between text-gray-600 text-lg">
                       <span>Sous-total</span>
-                      <span className="font-semibold">{subtotal} MAD</span>
+                      <span className="font-semibold">{formatPrice(subtotal)}</span>
                     </div>
                     <div className="flex justify-between text-gray-600 text-lg">
                       <span>Frais de livraison</span>
-                      <span className="font-semibold">{deliveryFee} MAD</span>
+                      <span className="font-semibold">{formatPrice(deliveryFee)}</span>
                     </div>
                     <div className="border-t-2 border-gray-200 pt-4 flex justify-between text-2xl font-bold">
                       <span className="text-dark">Total</span>
-                      <span className="text-primary">{total} MAD</span>
+                      <span className="text-primary">{formatPrice(total)}</span>
                     </div>
                   </div>
 
