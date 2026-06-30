@@ -359,6 +359,7 @@ const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
                     <option value="roti">Roti Dishes</option>
                     <option value="rice-noodle">Rice & Noodle Dishes</option>
                     <option value="side-snack">Side & Snack</option>
+                    <option value="boissons">Drinks</option>
                   </select>
                 </div>
               </div>

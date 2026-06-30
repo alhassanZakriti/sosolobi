@@ -32,6 +32,7 @@ function MenuContent() {
     { label: t('RotiDishes'), value: 'rotidishes', emoji: '' },
     { label: t('RicenNoddleDishes'), value: 'rice-noodle', emoji: '' },
     { label: t('SideSnack'), value: 'side-snack', emoji: '' },
+    { label: t('Boissons'), value: 'boissons', emoji: '' },
   ]
   
   const [menuItems, setMenuItems] = useState<MenuItem[]>([])
